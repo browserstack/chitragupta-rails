@@ -26,7 +26,9 @@ module Chitragupta
     end
 
     def called_as_sidekiq?
-      return Sidekiq.server? && true || false
+      return false unless defined?(::Sidekiq)
+
+      return !!::Sidekiq.server?
     end
 
     def called_as_rake?
